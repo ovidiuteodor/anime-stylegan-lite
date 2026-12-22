@@ -71,7 +71,7 @@ All values are defined in the `CFG` cell of the notebook.
 4. The dataset is downloaded automatically from Kaggle with `kagglehub`. If Kaggle asks for authentication, add `KAGGLE_USERNAME` and `KAGGLE_KEY` as Colab secrets (key icon in the left sidebar).
 5. If Colab disconnects, run all cells again: training resumes from the last checkpoint.
 
-Optional: set `QUICK_TEST = True` in the configuration cell for a ~10-minute end-to-end test.
+Optional: set `QUICK_TEST = True` in the configuration cell for a ~15-minute end-to-end test.
 
 ### Run the UI locally
 ```bash
