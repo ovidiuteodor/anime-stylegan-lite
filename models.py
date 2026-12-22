@@ -73,6 +73,12 @@ class MappingNetwork(nn.Module):
             layers += [nn.Linear(z_dim if i == 0 else w_dim, w_dim), nn.LeakyReLU(0.2, True)]
         self.net = nn.Sequential(*layers)
 
+
+        for m in self.net:
+            if isinstance(m, nn.Linear):
+                nn.init.kaiming_normal_(m.weight, a=0.2, nonlinearity="leaky_relu")
+                nn.init.zeros_(m.bias)
+
     def forward(self, z):
         return self.net(z)
 
@@ -92,6 +98,8 @@ class AdaIN(nn.Module):
         super().__init__()
         self.norm = nn.InstanceNorm2d(channels, affine=False)
         self.style = nn.Linear(w_dim, channels * 2)
+
+        nn.init.normal_(self.style.weight, 0.0, 1.0 / w_dim ** 0.5)
         nn.init.zeros_(self.style.bias)
 
     def forward(self, x, w):
