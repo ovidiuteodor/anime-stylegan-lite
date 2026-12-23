@@ -104,8 +104,9 @@ figures/                    figures and result tables
 
 ## Dataset
 
-Anime Face Dataset: 63,565 cropped anime faces, by Spencer Churchill (splcher).
-https://www.kaggle.com/datasets/splcher/animefacedataset
+Anime Face Dataset: 63,565 cropped anime faces, collected by Brian Chao ([bchao1/Anime-Face-Dataset](https://github.com/bchao1/Anime-Face-Dataset)), downloaded from its Kaggle mirror: https://www.kaggle.com/datasets/splcher/animefacedataset
+
+The project description also suggests the Anime Face Dataset by Soumik Rakshit (https://www.kaggle.com/datasets/soumikrakshit/anime-face-dataset); this project uses Chao's collection instead.
 
 ## References
 
