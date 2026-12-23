@@ -118,8 +118,9 @@ https://www.kaggle.com/datasets/splcher/animefacedataset
 - Simonyan, K., Zisserman, A. (2015). Very Deep Convolutional Networks for Large-Scale Image Recognition. *ICLR*.
 - Salimans, T. et al. (2016). Improved Techniques for Training GANs. *NeurIPS*.
 - Heusel, M. et al. (2017). GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium. *NeurIPS*.
+- Bhatia, M. (2022). Generating Anime Faces with GANs. *MLearning.ai* (Medium). https://medium.com/mlearning-ai/generating-anime-faces-with-gans-48679f2913e1
 - Abid, A. et al. (2019). Gradio: Hassle-Free Sharing and Testing of ML Models in the Wild. *arXiv:1906.02569*.
 
 ## Acknowledgements
 
-- The DCGAN baseline follows the "Generating Anime Faces with GANs" tutorial (Jovian, *Deep Learning with PyTorch: Zero to GANs*, part 7) and the PyTorch DCGAN example.
+- The project starts from the tutorial "Generating Anime Faces with GANs" (M. Bhatia, 2022, MLearning.ai on Medium); the DCGAN baseline follows the official PyTorch DCGAN example.
