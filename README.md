@@ -6,27 +6,39 @@ Generating novel 64×64 anime character faces with a small **StyleGAN-inspired g
 2. **Perceptual loss**: frozen VGG16 features, adapted to unconditional generation.
 3. **Interactive UI**: a Gradio app to explore the latent space (generation, interpolation, style mixing).
 
-<!-- After training, add your figures here, e.g.:
-![Generated faces](figures/fig_model_comparison.png)
-![Truncation](figures/fig_truncation_StyleGAN-lite.png)
--->
+![Samples from the three models](figures/fig_model_comparison.png)
 
 | Notebook | Demo |
 |---|---|
-| [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ovidiuteodor/anime-stylegan-lite/blob/main/anime_stylegan_lite.ipynb) | Hugging Face Space: *add link* |
+| [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ovidiuteodor/anime-stylegan-lite/blob/main/anime_stylegan_lite.ipynb) | `python app.py` (see below) |
 
 ## Results
 
 FID (Fréchet Inception Distance) on 10,000 generated vs. 10,000 real images; **lower is better**.
 
-<!-- Replace this table with the contents of figures/results_full.md -->
-| Model | ψ | FID | Generator params | Epochs |
-|---|---|---|---|---|
-| DCGAN (baseline) | – | *to fill* | 3.8 M | 25 |
-| StyleGAN-lite | 1.0 | *to fill* | 3.4 M | 25 |
-| StyleGAN-lite | 0.7 | *to fill* | 3.4 M | 25 |
-| StyleGAN-lite | 0.5 | *to fill* | 3.4 M | 25 |
-| StyleGAN-lite + perceptual (λ=1.0) | 1.0 | *to fill* | 3.4 M | 25 |
+| Model | ψ | FID ↓ | Generator params | Epochs | Training time (T4) |
+|---|---|---|---|---|---|
+| DCGAN (baseline) | – | **55.85** | 3.81 M | 25 | 42 min |
+| StyleGAN-lite | 1.0 | 119.41 | 3.39 M | 25 | 59 min |
+| StyleGAN-lite | 0.7 | 128.71 | 3.39 M | 25 | 59 min |
+| StyleGAN-lite | 0.5 | 141.49 | 3.39 M | 25 | 59 min |
+| StyleGAN-lite + perceptual (λ=1.0) | 1.0 | **68.25** | 3.39 M | 25 | 87 min |
+| StyleGAN-lite + perceptual (λ=1.0) | 0.7 | 77.01 | 3.39 M | 25 | 87 min |
+| StyleGAN-lite + perceptual (λ=1.0) | 0.5 | 90.28 | 3.39 M | 25 | 87 min |
+
+**Main observations**
+- The perceptual loss reduces the FID of StyleGAN-lite from 119.4 to 68.3 (−43%).
+- Lower truncation ψ increases FID for both StyleGAN-lite variants: samples become more typical but less diverse, which FID penalises.
+- With the same discriminator and DCGAN hyperparameters, the DCGAN baseline obtains the lowest FID. StyleGAN-lite lacks several stabilisation techniques of the full StyleGAN (equalized learning rate, R1 regularisation, progressive growing, style-mixing regularisation), and the shared hyperparameters were tuned for DCGAN.
+
+| Truncation trick | Fidelity–diversity trade-off |
+|---|---|
+| ![Truncation](figures/fig_truncation_StyleGAN-lite__perceptual_lambda1.0.png) | ![FID vs psi](figures/fig_fid_vs_psi.png) |
+
+![Interpolation](figures/fig_interpolation.png)
+![Style mixing](figures/fig_style_mixing.png)
+
+All figures and the result table (`results_full.csv`, `results_full.md`) are in [`figures/`](figures/).
 
 ## Method
 
@@ -76,7 +88,7 @@ Optional: set `QUICK_TEST = True` in the configuration cell for a ~15-minute end
 ### Run the UI locally
 ```bash
 pip install -r requirements.txt
-python app.py          # needs stylegan_lite_G.pt (exported by the notebook) in this folder
+python app.py          # loads stylegan_lite_G.pt from this folder
 ```
 
 ## Repository structure
@@ -86,8 +98,8 @@ anime_stylegan_lite.ipynb   complete experiment (training, evaluation, figures, 
 models.py                   DCGAN, StyleGAN-lite, discriminator, perceptual loss
 app.py                      Gradio latent-space explorer
 requirements.txt            dependencies for app.py
-stylegan_lite_G.pt          trained generator weights (add after training)
-figures/                    figures and result tables (add after training)
+stylegan_lite_G.pt          trained generator weights (StyleGAN-lite + perceptual loss)
+figures/                    figures and result tables
 ```
 
 ## Dataset
